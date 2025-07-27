@@ -34,7 +34,8 @@ export default function CheckoutPage() {
     e.preventDefault();
     try {
       const createdAt = new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
-      const res = await fetch('/api/orders', {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+      const res = await fetch(`${apiUrl}/api/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
